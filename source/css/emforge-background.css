@@ -1,0 +1,61 @@
+﻿/* Emforge animated hero: soft aurora, technical grid, and accessible motion. */
+#page-header.full_page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #10243a;
+  background-image:
+    linear-gradient(90deg, rgba(5, 16, 31, 0.78) 0%, rgba(8, 24, 43, 0.38) 48%, rgba(5, 16, 31, 0.23) 100%),
+    linear-gradient(0deg, rgba(7, 19, 38, 0.62) 0%, transparent 48%, rgba(5, 15, 28, 0.30) 100%),
+    url('/img/emforge-hero.jpeg');
+  background-position: center, center, center 52%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  animation: emforge-aurora 22s ease-in-out infinite alternate;
+}
+
+#page-header.full_page::before,
+#page-header.full_page::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+#page-header.full_page::before {
+  inset: 0;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(rgba(190, 225, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190, 225, 255, 0.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(90deg, #000 0%, transparent 90%);
+  animation: emforge-grid 48s linear infinite;
+}
+
+#page-header.full_page::after {
+  background: linear-gradient(90deg, transparent 35%, rgba(5, 16, 30, 0.12) 100%);
+}
+
+#page-header.full_page #site-title,
+#page-header.full_page #site-subtitle {
+  text-shadow: 0 3px 24px rgba(4, 16, 32, 0.45);
+}
+
+@keyframes emforge-aurora {
+  from { background-position: 0% 30%; }
+  to { background-position: 100% 70%; }
+}
+
+@keyframes emforge-grid {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(56px, 56px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-header.full_page,
+  #page-header.full_page::before {
+    animation: none;
+  }
+}

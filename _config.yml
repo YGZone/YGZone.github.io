@@ -3,17 +3,17 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: EESTR
-subtitle: Several strings make up the EE world.
-description: YGZone blogs
+title: Emforge
+subtitle: Engineering ideas into reality.
+description: Emforge 技术博客，记录工程实践、软件开发与技术探索。
 keywords:
-author: ygzone
+author: Emforge
 language: zh-CN
 timezone: ''
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://example.com
+url: https://ygzone.github.io
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
