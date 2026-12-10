@@ -11,7 +11,14 @@
   background-position: center, center, center 52%;
   background-size: cover;
   background-repeat: no-repeat;
-  animation: emforge-aurora 22s ease-in-out infinite alternate;
+  height: min(78vh, 760px);
+  min-height: 500px;
+  background-attachment: scroll;
+}
+
+/* Keep the isolated header above page content when Butterfly fixes the nav on scroll. */
+#page-header.nav-fixed {
+  z-index: 110;
 }
 
 #page-header.full_page::before,
@@ -40,12 +47,88 @@
 
 #page-header.full_page #site-title,
 #page-header.full_page #site-subtitle {
-  text-shadow: 0 3px 24px rgba(4, 16, 32, 0.45);
+  text-shadow: 0 3px 24px rgba(4, 16, 32, 0.65), 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
-@keyframes emforge-aurora {
-  from { background-position: 0% 30%; }
-  to { background-position: 100% 70%; }
+#footer {
+  background-color: #10243a;
+  background-image:
+    linear-gradient(90deg, rgba(5, 16, 31, 0.84), rgba(8, 24, 43, 0.68) 52%, rgba(5, 16, 31, 0.82)),
+    linear-gradient(0deg, rgba(5, 16, 31, 0.58), rgba(5, 16, 31, 0.12)),
+    url('/img/emforge-hero.jpeg');
+  background-position: center, center, center 76%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+#footer > * {
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+}
+
+#nav .site-name {
+  font-weight: 650;
+  letter-spacing: 0.015em;
+}
+
+#nav .menus_items {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-left: 1.25rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid rgba(226, 242, 255, 0.35);
+}
+
+#nav .menus_items .menus_item {
+  padding-left: 0;
+}
+
+#nav .menus_items a {
+  position: relative;
+  transition: color 180ms ease;
+}
+
+#nav .menus_items a::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.16em;
+  left: 0;
+  height: 2px;
+  background: #53d8ed;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms ease;
+}
+
+#nav .menus_items a:hover,
+#nav .menus_items a:focus-visible {
+  color: #75e5f4;
+}
+
+#nav .menus_items a:hover::after,
+#nav .menus_items a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page {
+    height: min(68svh, 620px);
+    min-height: 390px;
+  }
+
+  #nav .menus_items {
+    gap: 0.35rem;
+    margin-left: 0.5rem;
+    padding-left: 0.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  #page-header.full_page {
+    height: min(64svh, 540px);
+    min-height: 350px;
+  }
 }
 
 @keyframes emforge-grid {
@@ -57,5 +140,10 @@
   #page-header.full_page,
   #page-header.full_page::before {
     animation: none;
+  }
+
+  #nav .menus_items a,
+  #nav .menus_items a::after {
+    transition: none;
   }
 }
